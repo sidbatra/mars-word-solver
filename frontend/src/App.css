@@ -1,0 +1,321 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap");
+
+/* CSS Variables for Mars Theme */
+:root {
+  --background: #1a0f0a;
+  --foreground: #e8d5c4;
+  --card: #2d1b13;
+  --card-foreground: #e8d5c4;
+  --primary: #d2691e;
+  --primary-foreground: #1a0f0a;
+  --secondary: #8b4513;
+  --secondary-foreground: #e8d5c4;
+  --muted: #3d2317;
+  --muted-foreground: #b8a082;
+  --input-background: #3d2317;
+  --border: #d2691e33;
+  --radius: 0.625rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  background-image: 
+    radial-gradient(circle at 20% 80%, #d2691e1a 0%, #0000 50%), 
+    radial-gradient(circle at 80% 20%, #cd853f1a 0%, #0000 50%), 
+    radial-gradient(circle at 40% 40%, #8b45130d 0%, #0000 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.App {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mars Background */
+.mars-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background-image: url('https://images.unsplash.com/photo-1633912236939-9571a69d5f36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYXJzJTIwcm9ja3MlMjB0ZXJyYWluJTIwbGFuZHNjYXBlfGVufDF8fHx8MTc1OTAyMjA4OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+}
+
+.mars-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 15, 10, 0.85) 0%,
+    rgba(26, 15, 10, 0.90) 50%,
+    rgba(26, 15, 10, 0.95) 100%
+  );
+}
+
+/* Main Content */
+.content {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4rem 1rem 2rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 42rem;
+}
+
+.title {
+  font-size: 3.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 15px rgba(210, 105, 30, 0.6);
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+.title:hover {
+  transform: scale(1.05);
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  font-weight: 300;
+  letter-spacing: 0.025em;
+}
+
+/* Input Container */
+.input-container {
+  width: 100%;
+  max-width: 28rem;
+  margin-bottom: 2rem;
+}
+
+.input-card {
+  padding: 1.5rem;
+  background-color: rgba(45, 27, 19, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(210, 105, 30, 0.3);
+  border-radius: var(--radius);
+  box-shadow: 0 0 20px rgba(210, 105, 30, 0.2);
+}
+
+.input-wrapper {
+  text-align: center;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.jumbled-input {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.1em;
+  background-color: rgba(61, 35, 23, 0.5);
+  border: 1px solid rgba(210, 105, 30, 0.4);
+  border-radius: var(--radius);
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.jumbled-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.5);
+}
+
+.jumbled-input::placeholder {
+  color: rgba(184, 160, 130, 0.6);
+}
+
+/* Results Container */
+.results-container {
+  width: 100%;
+  max-width: 56rem;
+  flex: 1;
+}
+
+.results-card {
+  padding: 1.5rem;
+  background-color: rgba(45, 27, 19, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(210, 105, 30, 0.3);
+  border-radius: var(--radius);
+  box-shadow: 0 0 20px rgba(210, 105, 30, 0.2);
+  margin-bottom: 2rem;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.results-title {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.results-count {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.no-matches {
+  color: var(--muted-foreground);
+}
+
+/* Solutions Grid */
+.solutions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.solution-badge {
+  padding: 0.5rem 1rem;
+  background-color: rgba(139, 69, 19, 0.8);
+  color: var(--secondary-foreground);
+  border: 1px solid rgba(210, 105, 30, 0.3);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 5px rgba(210, 105, 30, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.solution-badge:hover {
+  background-color: rgba(210, 105, 30, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Welcome Message */
+.welcome-message {
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.welcome-text {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+}
+
+.welcome-subtext {
+  font-size: 0.875rem;
+  font-weight: 300;
+  letter-spacing: 0.025em;
+}
+
+/* Error Message */
+.error-message {
+  background-color: rgba(220, 20, 60, 0.1);
+  color: #dc143c;
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(220, 20, 60, 0.3);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding-top: 4rem;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: rgba(184, 160, 130, 0.6);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content {
+    padding: 2rem 1rem 1rem;
+  }
+  
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .input-container {
+    max-width: 100%;
+  }
+  
+  .results-container {
+    max-width: 100%;
+  }
+  
+  .solutions-grid {
+    gap: 0.25rem;
+  }
+  
+  .solution-badge {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .input-card,
+  .results-card {
+    padding: 1rem;
+  }
+  
+  .jumbled-input {
+    font-size: 1rem;
+    padding: 0.75rem;
+  }
+}
